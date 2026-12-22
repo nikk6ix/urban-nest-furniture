@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Nest Furniture — Brampton, Ontario</title>
+<meta name="claude:search" content="Urban Nest Furniture website — a Brampton, Ontario furniture store selling sofas, sectionals, boucle modulars and accent chairs. Editorial brown-and-white design with espresso text and a rich brown accent, bold grotesk type, a dark showcase gallery, a get-a-quote contact form, and a floating bottom navigation dock. Resembles a premium design-studio portfolio site translated into a furniture retailer's homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Design DNA tokens (from reference analysis) ---- */
+    --cream:#f7f1ea;            /* product-stage background */
+    --stone:#ffffff;            /* chrome background */
+    --ink:#2b1a12;              /* primary text / dark surfaces */
+    --ink-soft:#3d271c;
+    --muted:#8c7667;            /* secondary text */
+    --accent:#7b4a2c;          /* sole accent / CTA */
+    --accent-ink:#ffffff;
+    --brown-deep:#5a3420;
+    --olive:#565a3c;
+    --line:#e6d9cc;             /* dotted divider */
+    --cream-rgb: 247,241,234;
+    --display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius-pill: 999px;
+    --radius-card: 18px;
+    --container: 1280px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--stone);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin:0;}
+  .dotted{border-top:2px dotted var(--line);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--body);font-weight:600;font-size:14px;
+    padding:14px 26px;border-radius:var(--radius-pill);
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease, background .25s ease;
+    text-decoration:none;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);}
+  .btn-primary:hover{box-shadow:0 14px 28px -10px rgba(123,74,44,.55);background:#6a3e22;}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+  .pill-tag{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);
+    padding:6px 12px;border-radius:var(--radius-pill);display:inline-block;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    background:rgba(255,255,255,0);
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  .nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:12px 32px;box-shadow:0 1px 0 var(--line);}
+  .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink);}
+  .brand b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;}
+  .brand span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--muted);margin-top:3px;}
+  .nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0;}
+  .nav-links a{font-size:14px;font-weight:600;text-decoration:none;position:relative;padding-bottom:4px;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--ink);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-phone{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--ink);padding:9px 16px;border-radius:var(--radius-pill);}
+  .nav-burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);align-items:center;justify-content:center;background:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .nav-burger span{display:block;width:16px;height:2px;background:var(--ink);}
+
+  .mobile-nav{position:fixed;inset:0;background:var(--ink);color:var(--cream);z-index:200;display:flex;flex-direction:column;justify-content:center;padding:40px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.16,1,.3,1);}
+  .mobile-nav.open{transform:translateY(0);}
+  .mobile-nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:22px;}
+  .mobile-nav a{color:var(--cream);text-decoration:none;font-family:var(--display);font-size:34px;font-weight:700;}
+  .mobile-close{position:absolute;top:24px;right:28px;width:42px;height:42px;border-radius:50%;border:1px solid var(--cream);background:none;color:var(--cream);font-size:18px;cursor:pointer;}
+
+  /* ============ HERO ============ */
+  .hero{padding:150px 0 0;text-align:center;}
+  .hero-eyebrow{display:block;}
+  .hero h1 .word{display:inline-block;white-space:nowrap;}
+  .hero h1 .char{display:inline-block;will-change:transform;}
+  .hero h1{
+    font-size:clamp(44px,8vw,96px);
+    margin:18px auto 10px;
+    max-width:980px;
+  }
+  .hero-sub{
+    font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  .hero-copy{max-width:560px;margin:22px auto 0;color:#5c4a3f;font-size:16px;line-height:1.6;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;margin:30px 0 56px;}
+
+  .hero-media{position:relative;width:100%;}
+  .hero-media img{width:100%;height:68vh;min-height:420px;max-height:720px;object-fit:cover;}
+  .hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,18,0) 45%, rgba(43,26,18,.55) 85%, var(--cream) 100%);}
+
+  .hero-panel{
+    background:var(--cream);
+    position:relative;
+    padding:70px 32px 90px;
+    overflow:hidden;
+  }
+  .ghost-word{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    font-family:var(--display);font-weight:800;
+    font-size:min(22vw,320px);
+    color:var(--brown-deep);
+    opacity:.07;
+    white-space:nowrap;
+    letter-spacing:-.04em;
+    pointer-events:none;
+    user-select:none;
+  }
+  .hero-panel-inner{position:relative;max-width:720px;margin:0 auto;text-align:center;}
+  .hero-panel-inner .eyebrow{display:block;margin-bottom:14px;}
+  .hero-panel-inner p{font-size:17px;line-height:1.65;color:#4e3c31;max-width:520px;margin:14px auto 0;}
+  .flank{position:absolute;top:50%;transform:translateY(-50%);width:120px;height:160px;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -14px rgba(0,0,0,.35);}
+  .flank img{width:100%;height:100%;object-fit:cover;}
+  .flank-l{left:4%;}
+  .flank-r{right:4%;}
+  @media (max-width:900px){.flank{display:none;}}
+
+  /* ============ SECTION HEADER ============ */
+  .section{padding:120px 0;}
+  .section-head{max-width:620px;margin-bottom:56px;}
+  .section-head .eyebrow{display:block;margin-bottom:16px;}
+  .section-head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;}
+
+  /* ============ ABOUT ============ */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+  .about-text p{font-size:17px;line-height:1.75;color:#4e3c31;margin:0 0 20px;}
+  .about-facts{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap;}
+  .about-facts div{border-left:2px solid var(--accent);padding-left:14px;}
+  .about-facts b{display:block;font-family:var(--display);font-size:26px;font-weight:700;}
+  .about-facts span{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+  .about-media{border-radius:var(--radius-card);overflow:hidden;position:relative;height:560px;}
+  .about-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);}
+  @media (max-width:860px){.about{grid-template-columns:1fr;}.about-media{height:380px;}}
+
+  /* ============ COLLECTION GRID ============ */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .card{
+    position:relative;border-radius:var(--radius-card);overflow:hidden;
+    background:var(--ink);aspect-ratio:4/5;
+  }
+  .card img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .4s ease;}
+  .card:hover img{transform:scale(1.07);opacity:1;}
+  .card-badge{position:absolute;top:14px;left:14px;}
+  .card-foot{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,0));color:#fff;}
+  .card-foot b{display:block;font-family:var(--display);font-size:17px;font-weight:700;}
+  .card-foot span{font-size:12px;color:#e4d6c9;}
+  @media (max-width:1040px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr;}}
+
+
+  /* ============ MOVING GALLERY ============ */
+  .marquee{padding:0 0 110px;display:flex;flex-direction:column;gap:20px;overflow:hidden;}
+  .marquee-row{overflow:hidden;}
+  .track{display:flex;width:max-content;animation:slide-left 55s linear infinite;}
+  .track.right{animation-name:slide-right;animation-duration:65s;}
+  .marquee:hover .track{animation-play-state:paused;}
+  .dup{display:flex;}
+  .m-item{margin:0 20px 0 0;height:340px;border-radius:var(--radius-card);overflow:hidden;flex:none;background:var(--cream);}
+  .m-item img{height:100%;width:auto;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1);}
+  .m-item:hover img{transform:scale(1.06);}
+  @keyframes slide-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes slide-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  @media (max-width:700px){.m-item{height:240px;}}
+  @media (prefers-reduced-motion:reduce){.marquee-row{overflow-x:auto;}}
+  /* ============ EDITORIAL SHOWCASE ============ */
+  .showcase{position:relative;height:88vh;min-height:560px;overflow:hidden;background:var(--ink);}
+  .showcase-media{position:absolute;inset:0;}
+  .showcase-media img{width:100%;height:100%;object-fit:cover;opacity:.52;}
+  .showcase-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,20,13,.25),rgba(34,20,13,.75));}
+  .showcase-text{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  .showcase-text .eyebrow{color:#d9c9ba;margin-bottom:18px;}
+  .showcase-word{
+    font-family:var(--display);font-weight:800;color:#fbf6ef;
+    font-size:clamp(40px,8vw,108px);line-height:1.02;letter-spacing:-.01em;
+    overflow:hidden;
+  }
+  .showcase-word span{display:block;}
+
+  /* ============ WHY US ============ */
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .why-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:var(--radius-card);
+    padding:30px 26px;
+  }
+  .why-card .num{font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:18px;}
+  .why-card h3{font-size:19px;margin-bottom:10px;}
+  .why-card p{font-size:14.5px;line-height:1.6;color:#6a5548;margin:0;}
+  @media (max-width:980px){.why{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.why{grid-template-columns:1fr;}}
+
+  /* ============ VISIT ============ */
+  .visit{background:var(--ink);color:var(--cream);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;}
+  .visit h2{color:#fff;}
+  .visit-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dotted rgba(255,255,255,.22);font-size:15px;}
+  .visit-row b{font-weight:600;}
+  .visit-row span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#d9c9ba;}
+  .visit-info p{font-size:15.5px;line-height:1.7;color:#e4d6c9;margin:0 0 20px;}
+  .visit-info a.addr{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;text-decoration:none;display:inline-block;margin-bottom:22px;}
+  @media (max-width:860px){.visit{grid-template-columns:1fr;padding:40px 24px;border-radius:20px;}}
+
+  /* ============ CONTACT ============ */
+  .contact-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;}
+  .contact-side p{font-size:16px;line-height:1.7;color:#4e3c31;}
+  .contact-chip-row{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+  .contact-chip{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;transition:border-color .2s ease,transform .2s ease;}
+  .contact-chip:hover{border-color:var(--ink);transform:translateX(4px);}
+  .contact-chip svg{flex-shrink:0;}
+
+  form.quote{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px;}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;
+    font-family:var(--body);font-size:15px;background:var(--stone);color:var(--ink);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(123,74,44,.25);}
+  .field textarea{resize:vertical;min-height:100px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .err{color:#a2342a;font-size:12.5px;margin-top:6px;display:none;}
+  .field.has-err input,.field.has-err select,.field.has-err textarea{border-color:#a2342a;}
+  .field.has-err .err{display:block;}
+  .submit-row{display:flex;align-items:center;gap:16px;margin-top:6px;flex-wrap:wrap;}
+  .success{
+    display:none;background:rgba(123,74,44,.14);border:1px solid var(--accent);border-radius:14px;
+    padding:18px 20px;margin-top:20px;font-size:14.5px;line-height:1.6;
+  }
+  .success.show{display:block;}
+  .success-actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  @media (max-width:860px){.contact-wrap{grid-template-columns:1fr;}.field-row{grid-template-columns:1fr;}}
+
+  /* ============ FOOTER ============ */
+  footer{padding:90px 0 180px;}
+  .foot-top{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:40px;padding-bottom:56px;}
+  .foot-brand b{font-family:var(--display);font-size:28px;font-weight:800;}
+  .foot-brand p{font-size:14.5px;color:#6a5548;max-width:280px;margin-top:14px;line-height:1.6;}
+  .foot-col h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 16px;}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .foot-col a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .foot-col a:hover{text-decoration:underline;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;flex-wrap:wrap;gap:14px;}
+  .foot-bottom span{font-size:13px;color:var(--muted);}
+  @media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.foot-top{grid-template-columns:1fr;}}
+
+  /* ============ FLOATING DOCK ============ */
+  .dock{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+    display:flex;align-items:center;gap:6px;
+    background:var(--ink);padding:8px;border-radius:var(--radius-pill);
+    box-shadow:0 20px 44px -12px rgba(0,0,0,.4);
+    z-index:150;transition:transform .5s cubic-bezier(.16,1,.3,1);
+  }
+  .dock.show{transform:translate(-50%,0);}
+  .dock-mark{width:40px;height:40px;border-radius:50%;background:#4a2f22;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:15px;}
+  .dock-tabs{display:flex;background:#3d271c;border-radius:var(--radius-pill);padding:4px;position:relative;}
+  .dock-tabs a{position:relative;z-index:2;padding:9px 16px;font-size:13px;font-weight:600;color:#d9c9ba;text-decoration:none;border-radius:var(--radius-pill);transition:color .25s ease;white-space:nowrap;}
+  .dock-tabs a.active{color:#fff;}
+  .dock-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:90px;background:transparent;border:2px solid #d9b28f;border-radius:var(--radius-pill);transition:transform .35s cubic-bezier(.16,1,.3,1), width .35s cubic-bezier(.16,1,.3,1);z-index:1;}
+  .dock .btn-primary{padding:11px 22px;font-size:13.5px;background:var(--cream);color:var(--ink);}
+  @media (max-width:700px){.dock-tabs a{padding:9px 11px;font-size:12px;} .dock{gap:4px;} .dock .btn-primary{padding:10px 14px;font-size:12px;}}
+  @media (max-width:480px){.dock-tabs{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#home" class="brand">
+    <b>URBAN NEST</b>
+    <span>FURNITURE &middot; BRAMPTON</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-phone" href="tel:+19055550148">+1 (905) 555-0148</a>
+  <button class="nav-burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&#10005;</button>
+  <ul>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+19055550148" style="font-size:20px;font-family:var(--mono);">+1 (905) 555-0148</a></li>
+  </ul>
+</div>
+
+<!-- ============ HERO ============ -->
+<header id="home">
+  <div class="hero wrap">
+    <span class="eyebrow hero-eyebrow">Brampton, Ontario &mdash; Furniture Store</span>
+    <h1>Urban&nbsp;Nest Furniture</h1>
+    <div class="hero-sub">Modern comfort, made for every home</div>
+    <p class="hero-copy">Urban Nest Furniture offers stylish, modern and affordable furniture for every home — from comfortable sofas to elegant bedroom sets, bringing quality and comfort together.</p>
+    <div class="hero-ctas">
+      <a href="#collection" class="btn btn-primary">Explore the Collection</a>
+      <a href="#visit" class="btn btn-outline">Visit Our Showroom</a>
+    </div>
+  </div>
+
+  <div class="hero-media">
+    <img src="images/hero-fireplace-lounge.jpg" alt="Warm, low-lit modern living room with a plush white tufted sectional facing a fireplace — one of the rooms furnished by Urban Nest Furniture." loading="eager">
+    <div class="hero-grad"></div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="ghost-word" aria-hidden="true">nest.</div>
+    <div class="flank flank-l"><img src="images/candy-chair.jpg" alt="Multicolour sculptural lounge chair" loading="lazy"></div>
+    <div class="flank flank-r"><img src="images/boucle-modular.jpg" alt="Cream boucle modular sofa" loading="lazy"></div>
+    <div class="hero-panel-inner">
+      <span class="eyebrow">Showroom now open</span>
+      <h2 style="font-size:clamp(22px,3vw,30px);">245 King Street West, Brampton</h2>
+      <p>Come sit on it before you commit to it. Our showroom floor is set up as real rooms, not a warehouse aisle — so you can see exactly how a piece will feel at home.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-text">
+      <span class="eyebrow" style="display:block;margin-bottom:16px;">About the store</span>
+      <h2 style="font-size:clamp(28px,4vw,42px);margin-bottom:22px;">Quality and comfort, brought together.</h2>
+      <p>Urban Nest Furniture offers stylish, modern and affordable furniture for every home. From comfortable sofas to elegant bedroom sets, we bring quality and comfort together — pieces chosen to work as hard as your home does, without the premium markup.</p>
+      <p>Based in Brampton, Ontario, we're a neighbourhood furniture store first: a place to browse unhurried, ask questions, and walk the showroom floor before deciding what belongs in your space.</p>
+      <div class="about-facts">
+        <div><b>Mon–Sat</b><span>10 AM – 8 PM</span></div>
+        <div><b>Sunday</b><span>11 AM – 6 PM</span></div>
+        <div><b>Brampton</b><span>King Street West</span></div>
+      </div>
+    </div>
+    <div class="about-media">
+      <img src="images/boucle-modular.jpg" alt="Cream boucle modular sectional sofa in a bright, minimal living room" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="section" id="collection" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Collection</span>
+      <h2>Furniture that<br>fits real living rooms.</h2>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card">
+        <img src="images/colour-showroom.jpg" alt="Mustard-yellow lounge sofa beside a white boucle sectional on a showroom floor" loading="lazy">
+        <span class="pill-tag card-badge">Sofas</span>
+        <div class="card-foot"><b>Colour & Statement</b><span>Bold upholstery for rooms that want a focal point</span></div>
+      </article>
+      <article class="card">
+        <img src="images/curved-gold-mirrors.jpg" alt="Curved cream sofa beneath two gold organic-shaped mirrors" loading="lazy">
+        <span class="pill-tag card-badge">Sectionals</span>
+        <div class="card-foot"><b>Curved Silhouettes</b><span>Soft-edged shapes built for open-plan living</span></div>
+      </article>
+      <article class="card">
+        <img src="images/marble-lounge.jpg" alt="Cream curved sofa on a marble floor beside a dark round side table and a bonsai tree" loading="lazy">
+        <span class="pill-tag card-badge">Lounge</span>
+        <div class="card-foot"><b>Lounge & Living</b><span>Set pieces designed to anchor an entire room</span></div>
+      </article>
+      <article class="card">
+        <img src="images/candy-chair.jpg" alt="Multicolour sculptural swivel lounge chair in red, pink, yellow and blue" loading="lazy">
+        <span class="pill-tag card-badge">Accent</span>
+        <div class="card-foot"><b>Statement Chairs</b><span>One-piece additions that finish a room</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOVING GALLERY ============ -->
+<section class="marquee" aria-label="Gallery of Urban Nest showroom photos">
+  <div class="marquee-row"><div class="track left"><figure class="m-item"><img src="images/hero-fireplace-lounge.jpg" alt="Warm living room with a white tufted sectional facing a fireplace" loading="lazy"></figure><figure class="m-item"><img src="images/boucle-modular.jpg" alt="Cream boucle modular sectional in a bright living room" loading="lazy"></figure><figure class="m-item"><img src="images/colour-showroom.jpg" alt="Mustard sofa beside a white boucle sectional on the showroom floor" loading="lazy"></figure><figure class="m-item"><img src="images/curved-gold-mirrors.jpg" alt="Curved cream sofa beneath two gold mirrors" loading="lazy"></figure><figure class="m-item"><img src="images/marble-lounge.jpg" alt="Cream curved sofa on a marble floor" loading="lazy"></figure><figure class="m-item"><img src="images/blue-sectional-arches.jpg" alt="Blue velvet sectional in an arched room" loading="lazy"></figure><figure class="m-item"><img src="images/candy-chair.jpg" alt="Multicolour sculptural swivel chair" loading="lazy"></figure><span class="dup" aria-hidden="true"><figure class="m-item"><img src="images/hero-fireplace-lounge.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/boucle-modular.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/colour-showroom.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/curved-gold-mirrors.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/marble-lounge.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/blue-sectional-arches.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/candy-chair.jpg" alt="" loading="lazy"></figure></span></div></div>
+  <div class="marquee-row"><div class="track right"><figure class="m-item"><img src="images/curved-gold-mirrors.jpg" alt="Curved cream sofa beneath two gold mirrors" loading="lazy"></figure><figure class="m-item"><img src="images/marble-lounge.jpg" alt="Cream curved sofa on a marble floor" loading="lazy"></figure><figure class="m-item"><img src="images/blue-sectional-arches.jpg" alt="Blue velvet sectional in an arched room" loading="lazy"></figure><figure class="m-item"><img src="images/candy-chair.jpg" alt="Multicolour sculptural swivel chair" loading="lazy"></figure><figure class="m-item"><img src="images/hero-fireplace-lounge.jpg" alt="Warm living room with a white tufted sectional facing a fireplace" loading="lazy"></figure><figure class="m-item"><img src="images/boucle-modular.jpg" alt="Cream boucle modular sectional in a bright living room" loading="lazy"></figure><figure class="m-item"><img src="images/colour-showroom.jpg" alt="Mustard sofa beside a white boucle sectional on the showroom floor" loading="lazy"></figure><span class="dup" aria-hidden="true"><figure class="m-item"><img src="images/curved-gold-mirrors.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/marble-lounge.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/blue-sectional-arches.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/candy-chair.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/hero-fireplace-lounge.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/boucle-modular.jpg" alt="" loading="lazy"></figure><figure class="m-item"><img src="images/colour-showroom.jpg" alt="" loading="lazy"></figure></span></div></div>
+</section>
+
+<!-- ============ EDITORIAL SHOWCASE ============ -->
+<section class="showcase">
+  <div class="showcase-media">
+    <img src="images/blue-sectional-arches.jpg" alt="Deep blue velvet sectional sofa inside an arched, sculptural living room" loading="lazy">
+  </div>
+  <div class="showcase-text">
+    <span class="eyebrow">Our philosophy</span>
+    <div class="showcase-word" id="showcaseWord">
+      <span>COMFORT.</span>
+      <span>STYLE.</span>
+      <span>HOME.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Urban Nest</span>
+      <h2>Built around how<br>you actually live.</h2>
+    </div>
+    <div class="why">
+      <div class="why-card"><span class="num">01</span><h3>Modern Design</h3><p>Current silhouettes and upholstery, chosen for homes furnished today — not a decade-old catalogue.</p></div>
+      <div class="why-card"><span class="num">02</span><h3>Comfort First</h3><p>From sofas to bedroom sets, every piece is picked to be lived on daily, not just looked at.</p></div>
+      <div class="why-card"><span class="num">03</span><h3>Affordable Pricing</h3><p>Stylish furniture for every home — quality that doesn't require a designer budget.</p></div>
+      <div class="why-card"><span class="num">04</span><h3>In-Person Showroom</h3><p>Walk the floor in Brampton, sit on the piece, and see the real colour and texture before you buy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="section" id="visit" style="padding-top:0;">
+  <div class="wrap">
+    <div class="visit">
+      <div class="visit-info">
+        <span class="eyebrow" style="color:#d9c9ba;display:block;margin-bottom:16px;">Visit the showroom</span>
+        <a class="addr" href="https://www.google.com/maps/search/?api=1&query=245+King+Street+West%2C+Brampton%2C+ON+L6X+1A1%2C+Canada" target="_blank" rel="noopener">245 King Street West<br>Brampton, ON&nbsp;L6X&nbsp;1A1, Canada &rarr;</a>
+        <p>Drop by during opening hours — no appointment needed to browse the floor. For bulk or custom orders, call or email ahead and we'll have someone ready for you.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=245+King+Street+West%2C+Brampton%2C+ON+L6X+1A1%2C+Canada" target="_blank" rel="noopener">Get Directions</a>
+          <a class="btn btn-outline" style="border-color:#fff;color:#fff;" href="tel:+19055550148">Call the Store</a>
+        </div>
+      </div>
+      <div>
+        <div class="visit-row"><b>Monday – Saturday</b><span>10:00 – 20:00</span></div>
+        <div class="visit-row"><b>Sunday</b><span>11:00 – 18:00</span></div>
+        <div class="visit-row"><b>Phone</b><span>+1 (905) 555-0148</span></div>
+        <div class="visit-row" style="border-bottom:none;"><b>Email</b><span>info@urbannestfurniture.ca</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / GET A QUOTE ============ -->
+<section class="section" id="contact">
+  <div class="wrap contact-wrap">
+    <div class="contact-side">
+      <span class="eyebrow" style="display:block;margin-bottom:16px;">Get in touch</span>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:18px;">Tell us what<br>you're furnishing.</h2>
+      <p>Send a few details about your space and what you're after — a sofa, a full living room, a bedroom set — and we'll follow up with options and pricing.</p>
+      <div class="contact-chip-row">
+        <a class="contact-chip" href="mailto:info@urbannestfurniture.ca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          info@urbannestfurniture.ca
+        </a>
+        <a class="contact-chip" href="tel:+19055550148">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          +1 (905) 555-0148
+        </a>
+        <a class="contact-chip" href="https://wa.me/19055550148" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp the store
+        </a>
+      </div>
+    </div>
+
+    <form class="quote" id="quoteForm" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="fName">Name</label>
+          <input id="fName" name="fName" type="text" autocomplete="name" required>
+          <span class="err">Please tell us your name.</span>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input id="fPhone" name="fPhone" type="tel" autocomplete="tel" placeholder="(optional)">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" name="fEmail" type="email" autocomplete="email" required>
+        <span class="err">Enter a valid email address.</span>
+      </div>
+      <div class="field">
+        <label for="fInterest">What are you furnishing?</label>
+        <select id="fInterest" name="fInterest" required>
+          <option value="">Select one…</option>
+          <option>Sofas & Sectionals</option>
+          <option>Boucle & Modular Pieces</option>
+          <option>Bedroom Sets</option>
+          <option>Accent Chairs</option>
+          <option>Full Living Room</option>
+          <option>Other</option>
+        </select>
+        <span class="err">Please select an option.</span>
+      </div>
+      <div class="field">
+        <label for="fMsg">Message</label>
+        <textarea id="fMsg" name="fMsg" required placeholder="Tell us about your space, timeline or style…"></textarea>
+        <span class="err">Add a short message so we know how to help.</span>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary">Request a Quote</button>
+        <span style="font-size:12.5px;color:var(--muted);">We'll reply within one business day.</span>
+      </div>
+      <div class="success" id="formSuccess">
+        <strong>Thanks — your enquiry is ready to send.</strong><br>
+        This page can't send email on its own, so pick how you'd like to reach us and we'll have your details pre-filled:
+        <div class="success-actions">
+          <a class="btn btn-primary" id="sendEmailBtn" href="#">Send via Email</a>
+          <a class="btn btn-outline" id="sendWhatsBtn" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="dotted" style="margin-bottom:56px;"></div>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <b>URBAN NEST</b>
+        <p>Stylish, modern and affordable furniture for every home — a Brampton, Ontario furniture store bringing quality and comfort together.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Collection</h4>
+        <ul>
+          <li><a href="#collection">Sofas & Sectionals</a></li>
+          <li><a href="#collection">Boucle & Modular</a></li>
+          <li><a href="#collection">Accent Chairs</a></li>
+          <li><a href="#collection">Lounge & Living</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Store</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#visit">Hours & Location</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+19055550148">+1 (905) 555-0148</a></li>
+          <li><a href="mailto:info@urbannestfurniture.ca">info@urbannestfurniture.ca</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=245+King+Street+West%2C+Brampton%2C+ON+L6X+1A1%2C+Canada" target="_blank" rel="noopener">245 King St W, Brampton</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dotted"></div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> Urban Nest Furniture. All rights reserved.</span>
+      <span>Monday–Saturday 10–8 &middot; Sunday 11–6</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING DOCK ============ -->
+<div class="dock" id="dock">
+  <div class="dock-mark">UN</div>
+  <div class="dock-tabs" id="dockTabs">
+    <div class="dock-indicator" id="dockIndicator"></div>
+    <a href="#home" class="dock-link active" data-target="home">Home</a>
+    <a href="#collection" class="dock-link" data-target="collection">Collection</a>
+    <a href="#about" class="dock-link" data-target="about">About</a>
+  </div>
+  <a href="#contact" class="btn btn-primary">Get a Quote</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Nav scroll state ---------- */
+const navEl = document.getElementById('nav');
+const dockEl = document.getElementById('dock');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  navEl.classList.toggle('scrolled', y > 40);
+  dockEl.classList.toggle('show', y > window.innerHeight * 0.55);
+}, { passive: true });
+
+/* ---------- Mobile nav ---------- */
+const burger = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileClose');
+burger.addEventListener('click', () => mobileNav.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+/* ---------- Dock active-tab sliding indicator ---------- */
+const dockLinks = Array.from(document.querySelectorAll('.dock-link'));
+const indicator = document.getElementById('dockIndicator');
+function setActiveDock(id){
+  dockLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+  const active = dockLinks.find(l => l.dataset.target === id) || dockLinks[0];
+  if(active){
+    const w = active.offsetWidth;
+    const x = active.offsetLeft;
+    indicator.style.width = w + 'px';
+    indicator.style.transform = `translateX(${x - 4}px)`;
+  }
+}
+window.addEventListener('load', () => setActiveDock('home'));
+window.addEventListener('resize', () => {
+  const current = dockLinks.find(l => l.classList.contains('active'));
+  if(current) setActiveDock(current.dataset.target);
+});
+
+const sectionIds = ['home','collection','about'];
+const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+window.addEventListener('scroll', () => {
+  let current = 'home';
+  sectionEls.forEach(sec => {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= 140) current = sec.id;
+  });
+  setActiveDock(current);
+}, { passive: true });
+
+/* ---------- GSAP animations ---------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Everything below only runs if GSAP actually loaded. Every element it
+   animates is already visible by default (see CSS) — this only hides them
+   an instant before revealing, so a failed script load never leaves
+   content invisible. */
+if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero entrance */
+  /* Headline: every letter flies in from a different spot and they meet to spell the name */
+  const h1 = document.querySelector('.hero h1');
+  const label = h1.textContent.replace(/\s+/g, ' ').trim();
+  h1.setAttribute('aria-label', label);
+  h1.textContent = '';
+  label.split(' ').forEach((word, wi, words) => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    w.setAttribute('aria-hidden', 'true');
+    [...word].forEach(ch => {
+      const c = document.createElement('span');
+      c.className = 'char';
+      c.textContent = ch;
+      w.appendChild(c);
+    });
+    h1.appendChild(w);
+    if (wi < words.length - 1) h1.appendChild(document.createTextNode(' '));
+  });
+  const rand = gsap.utils.random;
+  gsap.from('.hero h1 .char', {
+    x: () => rand(-window.innerWidth * 0.7, window.innerWidth * 0.7),
+    y: () => rand(-420, 420),
+    rotation: () => rand(-120, 120),
+    scale: () => rand(0.3, 1.8),
+    opacity: 0,
+    duration: 2,
+    ease: 'power4.out',
+    stagger: { each: 0.045, from: 'random' },
+    delay: 0.2
+  });
+
+  gsap.set(['.hero-eyebrow','.hero-sub','.hero-copy','.hero-ctas'], { opacity: 0, y: 18 });
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 0.9 } });
+  tl.to('.hero-eyebrow', { opacity: 1, y: 0 })
+    .to('.hero-sub', { opacity: 1, y: 0 }, '+=1.2')
+    .to('.hero-copy', { opacity: 1, y: 0 }, '-=0.55')
+    .to('.hero-ctas', { opacity: 1, y: 0 }, '-=0.5');
+
+  /* Ghost wordmark settle (CSS already shows it at its resting 0.07 opacity) */
+  gsap.fromTo('.ghost-word', { opacity: 0, scale: 1.08 }, { opacity: 0.07, scale: 1, duration: 1.4, ease: 'power2.out', delay: 0.4 });
+
+  /* Collection cards — scroll batch reveal */
+  gsap.utils.toArray('.card').forEach((card, i) => {
+    /* each card enters from a different side: left, top, bottom, right */
+    const from = [{ x: -160 }, { y: -110 }, { y: 110 }, { x: 160 }][i % 4];
+    gsap.set(card, { opacity: 0, ...from });
+    gsap.to(card, {
+      opacity: 1, x: 0, y: 0, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: card, start: 'top 90%' },
+      delay: (i % 4) * 0.06
+    });
+  });
+
+  /* Why-us cards */
+  gsap.utils.toArray('.why-card').forEach((card, i) => {
+    gsap.set(card, { opacity: 0, y: 24 });
+    gsap.to(card, {
+      opacity: 1, y: 0, duration: 0.55, ease: 'power2.out',
+      scrollTrigger: { trigger: card, start: 'top 90%' },
+      delay: (i % 4) * 0.08
+    });
+  });
+
+  /* About section fade-in */
+  gsap.from('.about-text > *', {
+    opacity: 0, x: -70, duration: 1, stagger: 0.08, ease: 'expo.out',
+    scrollTrigger: { trigger: '.about', start: 'top 75%' }
+  });
+  gsap.from('.about-media', {
+    opacity: 0, x: 160, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.about', start: 'top 75%' }
+  });
+
+  /* Hero photo wipes up from the bottom edge (vertical) */
+  gsap.fromTo('.hero-media img',
+    { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 },
+    { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.6, ease: 'expo.out', delay: 0.5 });
+
+  /* Flanking thumbnails slide in from the left and right edges (horizontal) */
+  gsap.from('.flank-l', { x: -180, opacity: 0, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.hero-panel', start: 'top 80%' } });
+  gsap.from('.flank-r', { x: 180, opacity: 0, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.hero-panel', start: 'top 80%' } });
+
+  /* Showcase photo opens outward from the centre to both sides */
+  gsap.fromTo('.showcase-media',
+    { clipPath: 'inset(0% 50% 0% 50%)' },
+    { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut',
+      scrollTrigger: { trigger: '.showcase', start: 'top 75%' } });
+
+  /* Editorial showcase — line-by-line reveal + parallax */
+  gsap.set('.showcase-word span', { y: '110%' });
+  gsap.to('.showcase-word span', {
+    y: '0%', duration: 0.9, ease: 'expo.out', stagger: 0.14,
+    scrollTrigger: { trigger: '.showcase', start: 'top 60%' }
+  });
+  gsap.to('.showcase-media img', {
+    yPercent: 12, ease: 'none',
+    scrollTrigger: { trigger: '.showcase', start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+
+  /* Product image subtle zoom-out on scroll into about */
+  gsap.to('.about-media img', {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.about-media', start: 'top 85%', end: 'top 35%', scrub: true }
+  });
+}
+
+/* ---------- Contact form validation ---------- */
+const form = document.getElementById('quoteForm');
+const successBox = document.getElementById('formSuccess');
+const sendEmailBtn = document.getElementById('sendEmailBtn');
+const sendWhatsBtn = document.getElementById('sendWhatsBtn');
+
+function validateField(field, testFn){
+  const wrap = field.closest('.field');
+  const ok = testFn();
+  wrap.classList.toggle('has-err', !ok);
+  return ok;
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fName');
+  const email = document.getElementById('fEmail');
+  const interest = document.getElementById('fInterest');
+  const msg = document.getElementById('fMsg');
+
+  const emailOk = validateField(email, () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+  const nameOk = validateField(name, () => name.value.trim().length > 1);
+  const interestOk = validateField(interest, () => interest.value.trim().length > 0);
+  const msgOk = validateField(msg, () => msg.value.trim().length > 4);
+
+  if (!(nameOk && emailOk && interestOk && msgOk)) {
+    successBox.classList.remove('show');
+    return;
+  }
+
+  const phone = document.getElementById('fPhone').value.trim();
+  const subject = encodeURIComponent(`Furniture quote request — ${interest.value}`);
+  const bodyLines = [
+    `Name: ${name.value.trim()}`,
+    phone ? `Phone: ${phone}` : null,
+    `Interested in: ${interest.value}`,
+    '',
+    msg.value.trim()
+  ].filter(Boolean).join('\n');
+  const body = encodeURIComponent(bodyLines);
+
+  sendEmailBtn.href = `mailto:info@urbannestfurniture.ca?subject=${subject}&body=${body}`;
+  sendWhatsBtn.href = `https://wa.me/19055550148?text=${encodeURIComponent(`Hi Urban Nest, ${name.value.trim()} here. ${bodyLines}`)}`;
+
+  successBox.classList.add('show');
+  successBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+});
+
+['fName','fEmail','fInterest','fMsg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function(){
+    this.closest('.field').classList.remove('has-err');
+  });
+});
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
